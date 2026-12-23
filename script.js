@@ -288,7 +288,8 @@ async function fetchExchangeRate() {
     } catch (error) {
         console.error('匯率 API 錯誤:', error);
         updateExchangeRateDisplay();
-        return 0.22;
+        // Keep the last known rate, which is the default until the first successful fetch.
+        return EXCHANGE_RATE;
     }
 }
 
