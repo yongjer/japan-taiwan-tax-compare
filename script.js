@@ -146,6 +146,12 @@ function getInputUnitScale() {
     return currentLanguage === 'en' ? 1 : 10000;
 }
 
+// Accepts "1,000", "1 000" and full-width digits.
+function parseInputAmount(value) {
+    const number = parseFloat(value.normalize('NFKC').replace(/[,\s]/g, ''));
+    return (number || 0) * getInputUnitScale();
+}
+
 function formatInputValue(amount) {
     const scale = getInputUnitScale();
     if (scale === 1) {
@@ -1090,21 +1096,20 @@ function openShareModal(target) {
 }
 
 function recalculateFromJpyInput() {
-    const currentJpyValue = parseFloat(document.getElementById('jpy-income').value) || 0;
-    const jpyAmount = currentJpyValue * getInputUnitScale();
+    const jpyAmount = parseInputAmount(document.getElementById('jpy-income').value);
     document.getElementById('twd-income').value = formatInputValue(jpyAmount * EXCHANGE_RATE);
     calculateAndDisplay(jpyAmount * EXCHANGE_RATE);
 }
 
 function bindEvents() {
     document.getElementById('twd-income').addEventListener('input', event => {
-        const twdAmount = (parseFloat(event.target.value) || 0) * getInputUnitScale();
+        const twdAmount = parseInputAmount(event.target.value);
         document.getElementById('jpy-income').value = formatInputValue(twdAmount / EXCHANGE_RATE);
         calculateAndDisplay(twdAmount);
     });
 
     document.getElementById('jpy-income').addEventListener('input', event => {
-        const jpyAmount = (parseFloat(event.target.value) || 0) * getInputUnitScale();
+        const jpyAmount = parseInputAmount(event.target.value);
         document.getElementById('twd-income').value = formatInputValue(jpyAmount * EXCHANGE_RATE);
         calculateAndDisplay(jpyAmount * EXCHANGE_RATE);
     });
