@@ -178,7 +178,7 @@ function formatMoney(amount, currency) {
     }
 
     const value = (amount / 10000).toFixed(2);
-    return `${symbol}${value}萬`;
+    return `${symbol}${value}${t(currency === 'JPY' ? 'input.jpy_unit' : 'input.twd_unit')}`;
 }
 
 function formatTwdConversion(amountInJpy) {
